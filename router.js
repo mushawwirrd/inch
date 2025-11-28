@@ -1,13 +1,10 @@
 import express from "express";
 import jwt from "jsonwebtoken";
 
-
 import authenticate from "./middleware/authenticate.js";
 import upload from "./middleware/upload.js"
 import adminController from "./controller/adminController.js"
-import lapanganController from "./controller/lapanganController.js";
-import pelangganController from "./controller/pelangganController.js";
-import sewaController from "./controller/sewaController.js";
+import dokterController from "./controller/dokterController.js";
 
 const router = express.Router()
 
@@ -33,24 +30,12 @@ router.post("/logout", (req, res) => {
     res.clearCookie("token")
     return res.status(200).json("Berhasil Log Out")
 })
+router.get("/dokter/lihat-public", dokterController.lihatDokterPublic)
 
-router.post("/lapangan/tambah", authenticate, upload.single("file"), lapanganController.tambahLapangan)
-router.get("/lapangan/lihat", authenticate, lapanganController.lihatLapangan)
-router.get("/lapangan/lihatsatu/:id", authenticate, lapanganController.lihatSatuLapangan)
-router.put("/lapangan/edit/:id", authenticate, upload.single("file"), lapanganController.editLapangan)
-router.delete("/lapangan/hapus/:id", authenticate, lapanganController.hapusLapangan)
-
-//pelanggan
-router.post("/pelanggan/regis", upload.single("file"), pelangganController.regis)
-router.post("/pelanggan/login", pelangganController.login)
-
-router.get("/sewa/listlapangan", sewaController.lihatLapangan)
-
-router.post("/sewa", authenticate, sewaController.sewa)
-router.get("/sewa/riwayat", authenticate, sewaController.riwayatSewa)
-router.get("/sewa/satu/:id", authenticate, sewaController.satuSewa)
-router.put("/sewa/ubah/:id", authenticate, sewaController.ubahSewa)
-router.delete("/sewa/batal/:id", authenticate, sewaController.batalSewa)
-
+router.post("/dokter/tambah", authenticate, upload.single("file"), dokterController.tambahDokter)
+router.get("/dokter/lihat", authenticate, dokterController.lihatDokter)
+router.get("/dokter/lihatsatu/:id", authenticate, dokterController.lihatSatuDokter)
+router.put("/dokter/edit/:id", authenticate, upload.single("file"), dokterController.editDokter)
+router.delete("/dokter/hapus/:id", authenticate, dokterController.hapusDokter)
 
 export default router

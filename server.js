@@ -22,4 +22,4 @@ app.use(router);
 app.use("/uploads", express.static("uploads"))
 
 const PORT = process.env.PORT
-app.listen(PORT, () => console.log(`App is runggin on PORT ${PORT}`))
+app.listen(PORT, () => console.log(`App is runing on PORT ${PORT}`))
