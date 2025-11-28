@@ -11,7 +11,7 @@ const storage = multer.diskStorage({
         const name = path.basename(file.originalname, ext)
         const randomId = nanoid(10);
 
-        cb(null, `${name}-${randomId}-vamos${ext}`)
+        cb(null, `${name}-${randomId}-sanjaya${ext}`)
     }
 })
 
